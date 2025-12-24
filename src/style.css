@@ -1,0 +1,175 @@
+:root {
+  --bg: #0f1117;
+  --card: #1b1e27;
+  --muted: #9aa4bf;
+  --accent: #00ffcc;
+  --accent-2: #00bfa6;
+  --border: #ffffff;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: white;
+  font-family: "Press Start 2P", monospace;
+}
+
+/* Header */
+.header {
+  background: #000;
+  border-bottom: 4px solid var(--border);
+  padding: 14px;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 14px;
+  color: var(--accent);
+}
+
+/* Layout */
+.main {
+  margin-top: 24px;
+}
+
+.container {
+  padding: 16px;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 120px; 
+}
+
+/* Cards */
+.card,
+.course-card,
+.player-wrap {
+  width: 100%;
+  max-width: 900px;
+  background: #000;
+  padding: 12px;
+  border: 4px solid white;
+  box-shadow: 6px 6px 0 #000;
+}
+
+.player-wrap iframe {
+  width: 100% !important;
+  height: 500px !important;
+  display: block;
+  border: none;
+}
+
+.course-card {
+  display: flex;
+  gap: 12px;
+}
+
+.course-card .thumb {
+  width: 120px;
+  height: 80px;
+  background: #000;
+  border: 3px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 10px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  margin-top: 8px;
+  background: #000;
+  border: 3px solid var(--border);
+  padding: 10px 12px;
+  color: white;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+.lesson-page {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.lesson-page .left {
+  flex: 3;
+  max-width: 900px;
+}
+
+.lesson-page .right {
+  flex: 1;
+  max-width: 340px;
+}
+
+.progress {
+  height: 18px;
+  background: #000;
+  border: 3px solid var(--border);
+}
+
+.progress-inner {
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--accent),
+    var(--accent) 6px,
+    var(--accent-2) 6px,
+    var(--accent-2) 12px
+  );
+}
+
+/* Quiz */
+.choice {
+  border: 3px solid var(--border);
+  padding: 10px;
+  background: #000;
+  cursor: pointer;
+}
+
+.choice.sel {
+  background: var(--accent);
+  color: #000;
+}
+
+/* Lesson list */
+.lesson-item {
+  border-bottom: 2px dashed var(--border);
+  padding: 6px 0;
+}
+
+.warning {
+  color: var(--pixel-danger);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .lesson-page {
+    flex-direction: column;
+  }
+
+  .lesson-page .left,
+  .lesson-page .right {
+    max-width: 100%;
+  }
+
+  .player-wrap iframe {
+    height: 260px !important;
+  }
+}
+
